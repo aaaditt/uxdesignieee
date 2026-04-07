@@ -53,17 +53,22 @@ const SLOT_DIVIDER = WIDTH / 2;
 document.getElementById('choiceYes').addEventListener('click', startPlinko);
 document.getElementById('choiceNo').addEventListener('click', startPlinko);
 
-// Responsive canvas for mobile
+// Responsive canvas for all screen sizes
 function resizePlinkoCanvas() {
     const maxW = Math.min(window.innerWidth - 40, 400);
-    const scale = maxW / WIDTH;
-    if (scale < 1) {
-        canvas.style.width = maxW + 'px';
-        canvas.style.height = (HEIGHT * scale) + 'px';
-        // Also resize the slots bar
-        const slots = document.querySelector('.plinko-slots');
-        if (slots) slots.style.width = maxW + 'px';
-    }
+    // Limit height so canvas + slots + title fit in viewport
+    const maxH = window.innerHeight * 0.6;
+    const scaleW = maxW / WIDTH;
+    const scaleH = maxH / HEIGHT;
+    const scale = Math.min(scaleW, scaleH, 1); // never scale up
+
+    const displayW = WIDTH * scale;
+    const displayH = HEIGHT * scale;
+    canvas.style.width = displayW + 'px';
+    canvas.style.height = displayH + 'px';
+
+    const slots = document.querySelector('.plinko-slots');
+    if (slots) slots.style.width = displayW + 'px';
 }
 resizePlinkoCanvas();
 window.addEventListener('resize', resizePlinkoCanvas);

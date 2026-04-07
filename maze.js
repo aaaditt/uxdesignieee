@@ -229,48 +229,49 @@ function draw() {
         ctx.fillText("?!", player.x * CELL_SIZE + 11, player.y * CELL_SIZE + CELL_SIZE / 2 + 4);
     }
 
-    // Draw canvas message (replaces overlays)
-    if (canvasMessage) {
-        // Darken entire canvas
-        ctx.fillStyle = "rgba(0, 0, 0, 0.75)";
-        ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-        // Big centered text
-        ctx.textAlign = "center";
-        ctx.textBaseline = "middle";
-
-        ctx.font = "bold 40px 'Press Start 2P', monospace";
-        ctx.fillStyle = canvasMessage.color || "#ff0000";
-        ctx.fillText(canvasMessage.line1, canvas.width / 2, canvas.height / 2 - 30);
-
-        if (canvasMessage.line2) {
-            ctx.font = "bold 16px 'Press Start 2P', monospace";
-            ctx.fillStyle = canvasMessage.color2 || "#fff";
-            ctx.fillText(canvasMessage.line2, canvas.width / 2, canvas.height / 2 + 25);
-        }
-
-        if (canvasMessage.emoji) {
-            ctx.font = "80px serif";
-            ctx.fillText(canvasMessage.emoji, canvas.width / 2, canvas.height / 2 - 100);
-        }
-
-        ctx.textAlign = "start";
-        ctx.textBaseline = "alphabetic";
-    }
-
-    // Draw meme image flash
+    // Draw meme image flash (BEFORE text so text renders on top)
     if (showMeme && memeImage.complete) {
-        // Fill canvas with the meme, stretched and obnoxious
         ctx.fillStyle = "rgba(0, 0, 0, 0.5)";
         ctx.fillRect(0, 0, canvas.width, canvas.height);
-        const memeSize = Math.min(canvas.width, canvas.height) * 0.7;
+        const memeSize = Math.min(canvas.width, canvas.height) * 0.45;
         const mx = (canvas.width - memeSize) / 2;
-        const my = (canvas.height - memeSize) / 2;
+        const my = (canvas.height - memeSize) / 2 + 40;
         ctx.drawImage(memeImage, mx, my, memeSize, memeSize);
         // Red flashing border
         ctx.strokeStyle = Date.now() % 200 < 100 ? '#ff0000' : '#ff00ff';
         ctx.lineWidth = 6;
         ctx.strokeRect(mx - 3, my - 3, memeSize + 6, memeSize + 6);
+    }
+
+    // Draw canvas message (ON TOP of meme so text is always visible)
+    if (canvasMessage) {
+        // Darken if no meme already darkened
+        if (!showMeme) {
+            ctx.fillStyle = "rgba(0, 0, 0, 0.75)";
+            ctx.fillRect(0, 0, canvas.width, canvas.height);
+        }
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+
+        ctx.font = "bold 36px 'Press Start 2P', monospace";
+        ctx.fillStyle = canvasMessage.color || "#ff0000";
+        // Draw text with black outline for readability over meme
+        ctx.strokeStyle = "#000";
+        ctx.lineWidth = 5;
+        ctx.strokeText(canvasMessage.line1, canvas.width / 2, canvas.height / 2 - 50);
+        ctx.fillText(canvasMessage.line1, canvas.width / 2, canvas.height / 2 - 50);
+
+        if (canvasMessage.line2) {
+            ctx.font = "bold 14px 'Press Start 2P', monospace";
+            ctx.fillStyle = canvasMessage.color2 || "#fff";
+            ctx.lineWidth = 3;
+            ctx.strokeText(canvasMessage.line2, canvas.width / 2, canvas.height / 2 + 5);
+            ctx.fillText(canvasMessage.line2, canvas.width / 2, canvas.height / 2 + 5);
+        }
+
+        ctx.textAlign = "start";
+        ctx.textBaseline = "alphabetic";
     }
 
     ctx.restore();
