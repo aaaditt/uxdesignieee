@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>✨ LOG IN ✨ (Good Luck LOL)</title>
+    <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body class="login-page">
+    <!-- Floating garbage -->
+    <div class="floating-emoji" style="top:5%;left:10%">🔐</div>
+    <div class="floating-emoji" style="top:25%;left:85%">🗝️</div>
+    <div class="floating-emoji" style="top:75%;left:8%">😤</div>
+    <div class="floating-emoji" style="top:90%;left:75%">💢</div>
+
+    <marquee behavior="scroll" direction="left" scrollamount="6" class="top-marquee">
+        🔒 SECURE LOGIN PORTAL 🔒 256-BIT ENCRYPTION 🔒 MILITARY GRADE SECURITY 🔒 DEFINITELY NOT SKETCHY 🔒
+    </marquee>
+
+    <div class="login-container">
+        <h1 class="rainbow-text login-title">🔑 LOGIN PORTAL 🔑</h1>
+
+        <form id="loginForm" onsubmit="return false;">
+            <!-- USERNAME SECTION -->
+            <div class="form-group username-group">
+                <label for="username" class="ugly-label">
+                    👤 USERNAME <span class="required-star blink-text">*REQUIRED*</span>
+                </label>
+                <div class="input-wrapper" id="usernameWrapper">
+                    <input 
+                        type="text" 
+                        id="username" 
+                        class="ugly-input" 
+                        placeholder="Type your username..."
+                        autocomplete="off"
+                        spellcheck="false"
+                    >
+                    <!-- Fallen letters land here -->
+                    <div id="fallenLetterZone" class="fallen-zone"></div>
+                </div>
+                <p class="helper-text" id="usernameHelper">Just type your username. Easy peasy! 😊</p>
+                <div class="letter-graveyard" id="letterGraveyard"></div>
+            </div>
+
+            <!-- DATE OF BIRTH SECTION -->
+            <div class="form-group dob-group">
+                <label class="ugly-label">
+                    🎂 DATE OF BIRTH <span class="required-star blink-text">*REQUIRED*</span>
+                </label>
+                <div class="dob-display" id="dobDisplay"></div>
+                <div class="dob-buttons">
+                    <button type="button" id="dobEarlier" class="dob-btn">⬅️ Earlier</button>
+                    <button type="button" id="dobLater" class="dob-btn">Later ➡️</button>
+                </div>
+                <p class="helper-text" id="dobHelper">Select your date of birth. Easy, right?</p>
+            </div>
+
+            <!-- PASSWORD SECTION -->
+            <div class="form-group password-group">
+                <label for="password" class="ugly-label">
+                    🔒 PASSWORD <span class="required-star blink-text">*REQUIRED*</span>
+                </label>
+                <input 
+                    type="text" 
+                    id="password" 
+                    class="ugly-input" 
+                    placeholder="Enter a password..."
+                    autocomplete="off"
+                    spellcheck="false"
+                >
+                <p class="helper-text" id="passwordHelper">Pick any password you like!</p>
+                
+                <!-- Password requirements - hidden initially -->
+                <div id="requirementsBox" class="requirements-box hidden">
+                    <h3 class="requirements-title">❌ PASSWORD REQUIREMENTS:</h3>
+                    <ul id="requirementsList" class="requirements-list">
+                        <!-- Requirements get added here one by one -->
+                    </ul>
+                </div>
+            </div>
+
+            <!-- SUBMIT BUTTON -->
+            <button type="button" id="submitBtn" class="submit-button">
+                ✅ LOG IN ✅
+            </button>
+
+            <!-- Attempt counter -->
+            <div class="attempt-counter" id="attemptCounter"></div>
+        </form>
+
+
+
+        <!-- Success message (hidden) -->
+        <div id="successMessage" class="success-message hidden">
+            <h2>🎉 YOU DID IT! 🎉</h2>
+            <p>...or did you? 😈</p>
+        </div>
+    </div>
+
+    <marquee behavior="scroll" direction="right" scrollamount="10" class="bottom-marquee">
+        💡 TIP: THE PASSWORD IS CASE SENSITIVE 💡 TIP: READ ALL REQUIREMENTS CAREFULLY 💡 TIP: DON'T GIVE UP 💡
+    </marquee>
+
+    <script src="sound.js?v=2"></script>
+    <script src="timer.js?v=2"></script>
+    <script src="login.js?v=2"></script>
+</body>
+</html>

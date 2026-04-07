@@ -1,0 +1,1430 @@
+/* ============================================
+   RAGEBAIT UX - THE MOST ANNOYING STYLESHEET
+   ============================================ */
+
+/* Import Comic Sans alternative from Google Fonts as backup */
+@import url('https://fonts.googleapis.com/css2?family=Bungee+Shade&family=Permanent+Marker&family=Press+Start+2P&display=swap');
+
+/* ---- RESET & BASE ---- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    cursor: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='40' height='48' viewport='0 0 100 100' style='fill:black;font-size:24px;'><text y='50%'>🖕</text></svg>") 16 0, auto;
+}
+
+body {
+    font-family: 'Comic Sans MS', 'Permanent Marker', cursive;
+    overflow-x: hidden;
+    min-height: 100vh;
+    position: relative;
+}
+
+/* ---- BACKGROUNDS ---- */
+.landing-page {
+    background: linear-gradient(45deg, #ff00ff, #00ffff, #ffff00, #ff0000, #00ff00, #0000ff, #ff00ff);
+    background-size: 600% 600%;
+    animation: seizureGradient 3s ease infinite;
+}
+
+.login-page {
+    background: linear-gradient(135deg, #ff6b00, #ff00d4, #00e1ff, #39ff14, #ff0000);
+    background-size: 800% 800%;
+    animation: seizureGradient 2.5s ease infinite;
+}
+
+@keyframes seizureGradient {
+    0% { background-position: 0% 50%; }
+    25% { background-position: 100% 0%; }
+    50% { background-position: 100% 100%; }
+    75% { background-position: 0% 100%; }
+    100% { background-position: 0% 50%; }
+}
+
+/* ---- MARQUEES ---- */
+.top-marquee, .bottom-marquee {
+    background: #ff0000;
+    color: #ffff00;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 14px;
+    padding: 10px 0;
+    border-top: 4px dashed #00ff00;
+    border-bottom: 4px dashed #00ff00;
+    text-shadow: 2px 2px #000;
+    position: fixed;
+    left: 0;
+    right: 0;
+    z-index: 100;
+}
+
+.top-marquee {
+    top: 0;
+}
+
+.bottom-marquee {
+    bottom: 0;
+}
+
+/* ---- FLOATING EMOJIS ---- */
+.floating-emoji {
+    position: fixed;
+    font-size: 40px;
+    animation: floatBounce 2s ease-in-out infinite;
+    z-index: 50;
+    pointer-events: none;
+    filter: drop-shadow(0 0 10px rgba(255, 255, 0, 0.8));
+}
+
+.floating-emoji:nth-child(odd) {
+    animation-duration: 1.5s;
+    animation-direction: alternate-reverse;
+}
+
+.floating-emoji:nth-child(3n) {
+    animation: spinFloat 3s linear infinite;
+}
+
+@keyframes floatBounce {
+    0%, 100% { transform: translateY(0) rotate(0deg); }
+    50% { transform: translateY(-30px) rotate(15deg); }
+}
+
+@keyframes spinFloat {
+    0% { transform: rotate(0deg) scale(1); }
+    50% { transform: rotate(180deg) scale(1.5); }
+    100% { transform: rotate(360deg) scale(1); }
+}
+
+/* ---- RAINBOW TEXT ---- */
+.rainbow-text {
+    background: linear-gradient(90deg, #ff0000, #ff7700, #ffff00, #00ff00, #0000ff, #8b00ff, #ff0000);
+    background-size: 200% auto;
+    -webkit-background-clip: text;
+    background-clip: text;
+    -webkit-text-fill-color: transparent;
+    animation: rainbowSlide 1s linear infinite;
+    filter: drop-shadow(3px 3px 0 #000);
+}
+
+@keyframes rainbowSlide {
+    0% { background-position: 0% center; }
+    100% { background-position: 200% center; }
+}
+
+/* ---- BLINK TEXT ---- */
+.blink-text {
+    animation: obnoxiousBlink 0.5s step-start infinite;
+}
+
+@keyframes obnoxiousBlink {
+    0%, 49% { opacity: 1; }
+    50%, 100% { opacity: 0; }
+}
+
+/* ---- WOBBLE TEXT ---- */
+.wobble-text {
+    animation: uglyWobble 0.3s ease-in-out infinite;
+    display: inline-block;
+}
+
+@keyframes uglyWobble {
+    0%, 100% { transform: rotate(-2deg); }
+    50% { transform: rotate(2deg); }
+}
+
+/* ---- BLINK BORDER ---- */
+.blink-border {
+    border: 5px solid;
+    animation: borderRave 0.4s infinite;
+}
+
+@keyframes borderRave {
+    0% { border-color: #ff0000; }
+    20% { border-color: #00ff00; }
+    40% { border-color: #0000ff; }
+    60% { border-color: #ffff00; }
+    80% { border-color: #ff00ff; }
+    100% { border-color: #00ffff; }
+}
+
+/* ---- GLITCH TEXT ---- */
+.glitch-text {
+    position: relative;
+    animation: glitchShake 0.5s infinite;
+}
+
+@keyframes glitchShake {
+    0%, 100% { transform: translate(0); }
+    10% { transform: translate(-3px, 2px); }
+    20% { transform: translate(3px, -2px); }
+    30% { transform: translate(-2px, -3px); }
+    40% { transform: translate(2px, 3px); }
+    50% { transform: translate(-3px, -1px); }
+    60% { transform: translate(3px, 1px); }
+    70% { transform: translate(-1px, 3px); }
+    80% { transform: translate(1px, -3px); }
+    90% { transform: translate(2px, 2px); }
+}
+
+
+/* ============================================
+   LANDING PAGE STYLES
+   ============================================ */
+
+.landing-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 80px 20px;
+    text-align: center;
+    gap: 30px;
+}
+
+.landing-container h1 {
+    font-family: 'Bungee Shade', cursive;
+    font-size: 4rem;
+    text-shadow: 4px 4px 0 #ff0000, -4px -4px 0 #00ff00, 2px -2px 0 #0000ff;
+    letter-spacing: 5px;
+}
+
+.task-box {
+    background: rgba(0, 0, 0, 0.7);
+    padding: 30px 40px;
+    border-radius: 0; /* deliberately ugly sharp corners */
+    max-width: 600px;
+    transform: rotate(-1deg);
+    box-shadow: 
+        10px 10px 0 #ff00ff,
+        -10px -10px 0 #00ffff,
+        5px -5px 0 #ffff00;
+}
+
+.task-box h2 {
+    color: #ff0;
+    font-size: 2rem;
+    margin-bottom: 15px;
+    font-family: 'Press Start 2P', monospace;
+}
+
+.task-description {
+    color: #fff;
+    font-size: 1.4rem;
+    line-height: 1.8;
+}
+
+.task-subtitle {
+    color: #aaa;
+    font-size: 1.1rem;
+    margin-top: 10px;
+    font-style: italic;
+}
+
+.highlight-ugly {
+    background: #ff0;
+    color: #f00;
+    padding: 2px 8px;
+    font-weight: bold;
+    text-decoration: underline wavy #0000ff;
+    font-size: 1.6rem;
+}
+
+.highlight-ugly2 {
+    background: #00ff00;
+    color: #000;
+    padding: 2px 8px;
+    font-weight: bold;
+    border: 2px dashed #ff0000;
+    animation: obnoxiousBlink 0.8s step-start infinite;
+}
+
+.rules-box {
+    background: rgba(0, 0, 0, 0.6);
+    padding: 20px 30px;
+    border: 3px double #ff0;
+    transform: rotate(1deg);
+    max-width: 500px;
+}
+
+.rules-box h3 {
+    color: #ff4444;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1.2rem;
+    margin-bottom: 15px;
+}
+
+.ugly-list {
+    list-style: none;
+    text-align: left;
+    color: #fff;
+}
+
+.ugly-list li {
+    padding: 5px 0;
+    font-size: 1rem;
+}
+
+.ugly-list li::before {
+    content: '👉 ';
+}
+
+.ugly-list li:nth-child(odd) {
+    color: #ff0;
+}
+
+.ugly-list li:nth-child(even) {
+    color: #0ff;
+}
+
+.timer-fake {
+    background: #000;
+    color: #ff0000;
+    font-family: 'Press Start 2P', monospace;
+    padding: 15px 30px;
+    font-size: 1.2rem;
+    border: 3px solid #ff0000;
+    animation: borderRave 0.3s infinite;
+}
+
+.start-button {
+    display: inline-block;
+    background: linear-gradient(45deg, #ff0000, #ff6600, #ffff00, #00ff00);
+    background-size: 300% 300%;
+    animation: seizureGradient 1s ease infinite;
+    color: #000;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1.3rem;
+    padding: 25px 50px;
+    text-decoration: none;
+    border: 5px solid #fff;
+    box-shadow: 
+        0 0 20px #ff0,
+        0 0 40px #f0f,
+        0 0 60px #0ff;
+    transition: transform 0.1s;
+    cursor: pointer;
+}
+
+.start-button:hover {
+    transform: scale(1.1) rotate(2deg);
+    box-shadow: 
+        0 0 30px #ff0,
+        0 0 60px #f0f,
+        0 0 90px #0ff;
+}
+
+.tiny-disclaimer {
+    color: rgba(255, 255, 255, 0.15);
+    font-size: 0.5rem;
+    margin-top: 5px;
+}
+
+
+/* ============================================
+   LOGIN PAGE STYLES
+   ============================================ */
+
+.login-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 80px 20px;
+    gap: 20px;
+}
+
+.login-title {
+    font-family: 'Bungee Shade', cursive;
+    font-size: 3rem;
+    text-shadow: 3px 3px 0 #000;
+    margin-bottom: 10px;
+}
+
+#loginForm {
+    background: rgba(0, 0, 0, 0.75);
+    padding: 40px;
+    border: 4px solid;
+    animation: borderRave 0.5s infinite;
+    max-width: 550px;
+    width: 100%;
+    box-shadow: 
+        8px 8px 0 #ff00ff,
+        -8px -8px 0 #00ffff;
+}
+
+.form-group {
+    margin-bottom: 30px;
+    position: relative;
+}
+
+.ugly-label {
+    display: block;
+    color: #ff0;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.9rem;
+    margin-bottom: 10px;
+    text-shadow: 2px 2px #f00;
+}
+
+.required-star {
+    color: #ff0000;
+    font-size: 0.7rem;
+}
+
+.input-wrapper {
+    position: relative;
+    overflow: visible;
+}
+
+.ugly-input {
+    width: 100%;
+    padding: 15px;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 1.2rem;
+    border: 3px solid #ff0;
+    background: #1a0033;
+    color: #0f0;
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.ugly-input:focus {
+    border-color: #ff0000;
+    box-shadow: 0 0 15px #ff0000, inset 0 0 15px rgba(255, 0, 0, 0.2);
+}
+
+.ugly-input::placeholder {
+    color: rgba(0, 255, 0, 0.3);
+    font-style: italic;
+}
+
+.helper-text {
+    color: #aaa;
+    font-size: 0.85rem;
+    margin-top: 8px;
+    font-style: italic;
+}
+
+/* ---- FALLEN LETTERS ---- */
+.fallen-zone {
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    pointer-events: none;
+    height: 0;
+    overflow: visible;
+}
+
+.letter-graveyard {
+    min-height: 60px;
+    margin-top: 5px;
+    position: relative;
+    overflow: visible;
+}
+
+.fallen-letter {
+    position: absolute;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 1.4rem;
+    font-weight: bold;
+    color: #ff0;
+    pointer-events: none;
+    z-index: 10;
+    text-shadow: 1px 1px 2px #000;
+    animation: letterFall 1.2s cubic-bezier(0.25, 0.46, 0.45, 0.94) forwards;
+}
+
+@keyframes letterFall {
+    0% {
+        opacity: 1;
+        transform: translateY(0) rotate(0deg);
+    }
+    20% {
+        opacity: 1;
+        transform: translateY(15px) rotate(15deg);
+    }
+    60% {
+        opacity: 1;
+        transform: translateY(60px) rotate(-10deg);
+    }
+    80% {
+        opacity: 0.8;
+        transform: translateY(90px) rotate(20deg);
+    }
+    100% {
+        opacity: 0.6;
+        transform: translateY(120px) rotate(var(--final-rotation, 25deg));
+    }
+}
+
+/* Dead letter pile at bottom */
+.dead-letter {
+    position: absolute;
+    font-family: 'Comic Sans MS', cursive;
+    font-size: 1.2rem;
+    font-weight: bold;
+    pointer-events: none;
+    opacity: 0.5;
+}
+
+/* ---- PASSWORD REQUIREMENTS ---- */
+.requirements-box {
+    margin-top: 15px;
+    background: rgba(255, 0, 0, 0.15);
+    border: 2px solid #ff0000;
+    padding: 15px;
+    transition: all 0.3s;
+}
+
+.requirements-box.hidden {
+    display: none;
+}
+
+.requirements-title {
+    color: #ff4444;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.75rem;
+    margin-bottom: 10px;
+    animation: glitchShake 0.8s infinite;
+}
+
+.requirements-list {
+    list-style: none;
+}
+
+.requirements-list li {
+    padding: 6px 0;
+    font-size: 0.95rem;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+    transition: all 0.5s;
+}
+
+.requirements-list li.requirement-met {
+    color: #00ff00;
+    text-decoration: line-through;
+}
+
+.requirements-list li.requirement-unmet {
+    color: #ff4444;
+}
+
+.requirement-new {
+    animation: requirementSlam 0.5s ease-out;
+}
+
+@keyframes requirementSlam {
+    0% {
+        transform: translateX(-100px) scale(2);
+        opacity: 0;
+        color: #fff;
+    }
+    50% {
+        transform: translateX(10px) scale(1.1);
+        color: #ff0;
+    }
+    100% {
+        transform: translateX(0) scale(1);
+    }
+}
+
+/* ---- DATE OF BIRTH ---- */
+.dob-display {
+    width: 100%;
+    padding: 15px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1rem;
+    border: 3px solid #ff0;
+    background: #1a0033;
+    color: #0f0;
+    text-align: center;
+    margin-bottom: 10px;
+    transition: all 0.3s;
+}
+
+.dob-buttons {
+    display: flex;
+    gap: 10px;
+}
+
+.dob-btn {
+    flex: 1;
+    padding: 12px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.75rem;
+    border: 3px solid #ff0;
+    background: #220044;
+    color: #ff0;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-shadow: 1px 1px #000;
+}
+
+.dob-btn:hover {
+    background: #440088;
+    transform: scale(1.05);
+    box-shadow: 0 0 15px #ff0;
+}
+
+.dob-btn:active {
+    transform: scale(0.95);
+}
+
+/* ---- SUBMIT BUTTON ---- */
+.submit-button {
+    width: 100%;
+    padding: 18px;
+    margin-top: 20px;
+    background: linear-gradient(45deg, #ff0000, #ff6600);
+    color: #fff;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1rem;
+    border: 3px solid #ffff00;
+    cursor: pointer;
+    text-shadow: 2px 2px #000;
+    transition: all 0.2s;
+    box-shadow: 5px 5px 0 #000;
+}
+
+.submit-button:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 7px 7px 0 #000;
+    background: linear-gradient(45deg, #ff6600, #ffff00);
+}
+
+.submit-button:active {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 #000;
+}
+
+.submit-button.shake {
+    animation: buttonReject 0.6s ease;
+}
+
+@keyframes buttonReject {
+    0%, 100% { transform: translateX(0); }
+    10% { transform: translateX(-15px) rotate(-3deg); }
+    20% { transform: translateX(15px) rotate(3deg); }
+    30% { transform: translateX(-12px) rotate(-2deg); }
+    40% { transform: translateX(12px) rotate(2deg); }
+    50% { transform: translateX(-8px) rotate(-1deg); }
+    60% { transform: translateX(8px) rotate(1deg); }
+    70% { transform: translateX(-4px); }
+    80% { transform: translateX(4px); }
+}
+
+/* ---- ATTEMPT COUNTER ---- */
+.attempt-counter {
+    text-align: center;
+    color: #ff4444;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.7rem;
+    margin-top: 15px;
+    min-height: 20px;
+}
+
+/* ---- SUCCESS MESSAGE ---- */
+.success-message {
+    background: rgba(0, 255, 0, 0.2);
+    border: 4px solid #00ff00;
+    padding: 30px;
+    text-align: center;
+    color: #00ff00;
+    font-family: 'Press Start 2P', monospace;
+    animation: successPulse 0.5s ease infinite;
+}
+
+.success-message.hidden {
+    display: none;
+}
+
+@keyframes successPulse {
+    0%, 100% { box-shadow: 0 0 20px #00ff00; }
+    50% { box-shadow: 0 0 40px #00ff00, 0 0 60px #ffff00; }
+}
+
+
+/* ---- CURSOR TRAIL ---- */
+#cursorCanvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 9999;
+}
+
+
+/* ---- SCROLLBAR STYLING (ugly) ---- */
+::-webkit-scrollbar {
+    width: 20px;
+}
+
+::-webkit-scrollbar-track {
+    background: repeating-linear-gradient(
+        45deg,
+        #ff0000,
+        #ff0000 10px,
+        #ffff00 10px,
+        #ffff00 20px
+    );
+}
+
+::-webkit-scrollbar-thumb {
+    background: #00ff00;
+    border: 3px solid #ff00ff;
+}
+
+/* ---- SELECTION STYLING ---- */
+::selection {
+    background: #ff00ff;
+    color: #00ff00;
+}
+
+/* ---- CONFIRM SCREEN ---- */
+.confirm-screen {
+    background: rgba(0, 0, 0, 0.9);
+    padding: 40px;
+    border: 4px dashed #ff00ff;
+    text-align: center;
+    max-width: 550px;
+    width: 100%;
+}
+
+.confirm-screen.hidden {
+    display: none;
+}
+
+.meme-img {
+    max-width: 100%;
+    height: auto;
+    border: 5px solid #ff0000;
+    margin: 20px 0;
+    animation: glitchShake 0.4s infinite;
+}
+
+/* ---- SKIP BUTTON (Troll) ---- */
+.skip-btn {
+    display: inline-block;
+    margin-top: 50px;
+    padding: 20px 40px;
+    font-size: 1.5rem;
+    font-family: 'Bungee Shade', cursive;
+    background: #00ff00;
+    color: #000;
+    border: 5px solid #000;
+    cursor: pointer;
+    text-shadow: 2px 2px #fff;
+    box-shadow: 5px 5px 0 #000;
+    position: relative;
+    z-index: 1000;
+    transition: transform 0.1s;
+    width: 100%;
+}
+
+.skip-btn:hover {
+    transform: scale(1.05);
+}
+
+.skip-btn.running {
+    position: fixed !important;
+    transition: left 0.1s ease-out, top 0.1s ease-out !important;
+    margin: 0 !important;
+    width: auto !important;
+}
+
+.skip-btn.running::before,
+.skip-btn.running::after {
+    content: '';
+    position: absolute;
+    bottom: -40px;
+    width: 15px;
+    height: 40px;
+    background: #000;
+    border-radius: 5px;
+    animation: runLegs 0.15s infinite alternate;
+}
+
+.skip-btn.running::before {
+    left: 25%;
+    transform-origin: top center;
+    animation-delay: 0.15s;
+}
+
+.skip-btn.running::after {
+    right: 25%;
+    transform-origin: top center;
+}
+
+@keyframes runLegs {
+    0% { transform: rotate(-30deg); }
+    100% { transform: rotate(30deg); }
+}
+
+/* ---- MAZE STYLES ---- */
+.maze-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 50px 20px;
+    height: 100vh;
+    overflow: hidden;
+}
+
+#mazeWrapper {
+    background: #000;
+    padding: 10px;
+    border: 5px solid;
+    animation: borderRave 0.5s infinite;
+    box-shadow: 0 0 50px rgba(255, 0, 0, 0.5);
+    margin: 20px auto;
+}
+
+#mazeCanvas {
+    display: block;
+    image-rendering: pixelated;
+    max-width: 90vw;
+    max-height: 70vh;
+}
+
+.maze-controls {
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.8rem;
+    color: #fff;
+    margin-top: 15px;
+    text-shadow: 1px 1px #000;
+}
+
+/* ---- MEME OVERLAY (FLASH) ---- */
+.meme-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100vw;
+    height: 100vh;
+    background: #000;
+    z-index: 99999;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    animation: memeShock 0.1s infinite alternate;
+}
+
+.meme-overlay.hidden {
+    display: none;
+}
+
+.meme-overlay img {
+    max-width: 100%;
+    max-height: 100%;
+    object-fit: contain;
+}
+
+@keyframes memeShock {
+    0% { transform: scale(1) translate(-5px, 5px); background: #f00; }
+    50% { transform: scale(1.1) translate(5px, -5px); background: #000; }
+    100% { transform: scale(1.2) translate(-2px, -2px); background: #0ff; }
+}
+
+
+/* ============================================
+   PLINKO PAGE STYLES
+   ============================================ */
+
+.plinko-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    padding: 20px;
+    text-align: center;
+}
+
+/* Phase 1: Question */
+.plinko-question {
+    background: rgba(0, 0, 0, 0.85);
+    padding: 50px 60px;
+    border: 4px solid;
+    animation: borderRave 0.5s infinite;
+    max-width: 600px;
+}
+
+.plinko-choices {
+    display: flex;
+    gap: 60px;
+    justify-content: center;
+    margin-top: 30px;
+}
+
+.plinko-choice {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 15px;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.plinko-choice:hover {
+    transform: scale(1.1);
+}
+
+.plinko-choice span {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 1.2rem;
+    color: #fff;
+    text-shadow: 2px 2px #000;
+}
+
+.checkbox-box {
+    width: 80px;
+    height: 80px;
+    border: 4px solid #333;
+    background: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 3rem;
+    color: #333;
+    transition: all 0.2s;
+}
+
+.checkbox-box.checked {
+    font-weight: bold;
+}
+
+.plinko-choice:hover .checkbox-box {
+    border-color: #ff0;
+    box-shadow: 0 0 20px rgba(255, 255, 0, 0.5);
+}
+
+/* Phase 2: Board */
+.plinko-board-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.plinko-board-wrap.hidden {
+    display: none;
+}
+
+#plinkoCanvas {
+    border: 3px solid #0ff;
+    box-shadow: 0 0 30px rgba(0, 255, 255, 0.3);
+}
+
+.plinko-slots {
+    display: flex;
+    width: 400px;
+}
+
+.plinko-slot {
+    flex: 1;
+    padding: 8px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.8rem;
+    text-align: center;
+    font-weight: bold;
+}
+
+.plinko-slot-yes {
+    background: #00aa00;
+    color: #000;
+}
+
+.plinko-slot-no {
+    background: #aa0000;
+    color: #fff;
+}
+
+/* Phase 3: Result */
+.plinko-result {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    background: rgba(0, 0, 0, 0.95);
+    padding: 40px 50px;
+    border: 4px solid;
+    animation: borderRave 0.3s infinite;
+    z-index: 100;
+    max-width: 500px;
+    width: 90%;
+}
+
+.plinko-result.hidden {
+    display: none;
+}
+
+@keyframes fadeSlideIn {
+    0% { opacity: 0; transform: translateY(30px); }
+    100% { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ---- LEADERBOARD STYLES ---- */
+.leaderboard-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    font-family: 'Press Start 2P', cursive;
+    font-size: 0.8rem;
+    color: #fff;
+    text-align: left;
+}
+
+.leaderboard-table th {
+    padding: 15px 10px;
+    border-bottom: 3px solid #ff00ff;
+    color: #ffff00;
+    text-shadow: 2px 2px #000;
+}
+
+.leaderboard-table td {
+    padding: 15px 10px;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.1);
+}
+
+.leaderboard-row {
+    transition: all 0.2s;
+    transition-timing-function: cubic-bezier(0.175, 0.885, 0.32, 1.275);
+}
+
+.player-name {
+    color: #00ff00;
+}
+
+.player-time {
+    color: #ff00ff;
+    font-style: italic;
+}
+
+.player-date {
+    color: #888;
+}
+
+/* Animations for new records */
+.leaderboard-row:first-child {
+    animation: goldShimmer 2s infinite alternate;
+}
+
+@keyframes goldShimmer {
+    0% { background: rgba(255, 215, 0, 0); }
+    100% { background: rgba(255, 215, 0, 0.1); }
+}
+
+/* ---- PERSISTENT TIMER STYLES ---- */
+.persistent-timer-box {
+    position: fixed;
+    top: 80px; /* Below top marquee */
+    right: 20px;
+    background: #000;
+    border: 3px solid #ff0000;
+    padding: 15px;
+    z-index: 10000;
+    font-family: 'Press Start 2P', monospace;
+    text-align: center;
+    box-shadow: 0 0 20px #ff0000;
+    pointer-events: none; /* Don't block clicks? Or maybe DO block them for rage? Let's not for now. */
+    animation: pulseGlow 1s infinite alternate;
+}
+
+.timer-label {
+    font-size: 0.6rem;
+    color: #ff0;
+    margin-bottom: 8px;
+}
+
+.timer-numbers {
+    font-size: 1.2rem;
+    color: #f00;
+    text-shadow: 2px 2px #000;
+}
+
+.timer-pressure {
+    font-size: 0.7rem;
+    color: #fff;
+    margin-top: 10px;
+    font-weight: bold;
+    animation: obnoxiousBlink 0.3s infinite;
+}
+
+@keyframes pulseGlow {
+    from { box-shadow: 0 0 10px #ff0000; border-color: #ff0000; }
+    to { box-shadow: 0 0 30px #ff0000; border-color: #ffff00; }
+}
+
+@media (max-width: 600px) {
+    .persistent-timer-box {
+        top: auto;
+        bottom: 80px;
+        right: 10px;
+        padding: 10px;
+    }
+}
+
+
+/* ============================================
+   RULES PAGE STYLES
+   ============================================ */
+
+.rules-page-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    padding: 80px 20px;
+    gap: 15px;
+}
+
+.rules-page-title {
+    font-family: 'Bungee Shade', cursive;
+    font-size: 2.5rem;
+    text-shadow: 3px 3px 0 #000;
+}
+
+.rules-subtitle {
+    color: #ff0;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.8rem;
+    text-shadow: 2px 2px #f00;
+}
+
+.rules-scroll-box {
+    background: rgba(0, 0, 0, 0.85);
+    border: 3px solid;
+    animation: borderRave 0.5s infinite;
+    width: 100%;
+    max-width: 700px;
+    height: 55vh;
+    overflow-y: auto;
+    padding: 25px;
+    box-shadow:
+        8px 8px 0 #ff00ff,
+        -8px -8px 0 #00ffff;
+}
+
+.rule-item {
+    padding: 6px 0;
+    color: #ddd;
+    font-family: 'Comic Sans MS', 'Permanent Marker', cursive;
+    border-bottom: 1px dashed rgba(255, 255, 255, 0.08);
+    line-height: 1.5;
+    transition: font-size 0.1s;
+}
+
+.rule-item:first-child {
+    font-size: 1.4rem !important;
+    color: #ff0;
+    font-weight: bold;
+    text-shadow: 2px 2px #f00;
+    padding: 10px 0;
+    border-bottom: 2px solid #ff0;
+}
+
+.rule-number {
+    font-family: 'Press Start 2P', monospace;
+    font-weight: bold;
+    margin-right: 6px;
+}
+
+.loading-more {
+    text-align: center;
+    color: #ff8800;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.6rem;
+    padding: 15px;
+    animation: obnoxiousBlink 1s step-start infinite;
+}
+
+/* ---- PROGRESS BAR ---- */
+.rules-progress-bar {
+    width: 100%;
+    max-width: 700px;
+    height: 30px;
+    background: rgba(0, 0, 0, 0.7);
+    border: 2px solid #ff0;
+    position: relative;
+    overflow: hidden;
+}
+
+.rules-progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #ff0000, #ff6600);
+    transition: width 0.3s ease;
+}
+
+.rules-progress-text {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    color: #fff;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 0.55rem;
+    text-shadow: 1px 1px #000;
+    z-index: 2;
+}
+
+/* ---- ACCEPT BUTTON ---- */
+.rules-accept-btn {
+    max-width: 700px;
+}
+
+.rules-accept-btn:disabled {
+    background: #444 !important;
+    color: #888;
+    cursor: not-allowed;
+    box-shadow: none;
+}
+
+.rules-accept-btn:disabled:hover {
+    transform: none;
+    box-shadow: none;
+}
+
+
+/* ============================================
+   MOBILE D-PAD (MAZE)
+   ============================================ */
+
+.dpad-container {
+    position: fixed;
+    bottom: 60px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 10001;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    user-select: none;
+    -webkit-user-select: none;
+}
+
+.dpad-mid-row {
+    display: flex;
+    gap: 4px;
+}
+
+.dpad-btn {
+    width: 56px;
+    height: 56px;
+    background: rgba(0, 0, 0, 0.8);
+    border: 2px solid #0ff;
+    color: #0ff;
+    font-size: 1.4rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    border-radius: 8px;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+}
+
+.dpad-btn:active {
+    background: rgba(0, 255, 255, 0.3);
+    transform: scale(0.9);
+}
+
+.dpad-center {
+    background: rgba(0, 0, 0, 0.5);
+    border-color: #333;
+    color: #333;
+    cursor: default;
+}
+
+
+/* ============================================
+   MOBILE RESPONSIVE
+   ============================================ */
+
+@media (max-width: 600px) {
+    /* ---- GENERAL ---- */
+    .top-marquee, .bottom-marquee {
+        font-size: 10px;
+        padding: 6px 0;
+    }
+
+    /* ---- LANDING ---- */
+    .landing-container {
+        padding: 60px 15px;
+        gap: 20px;
+    }
+
+    .landing-container h1 {
+        font-size: 2rem;
+    }
+
+    .task-box {
+        padding: 20px;
+    }
+
+    .task-box h2 {
+        font-size: 1.2rem;
+    }
+
+    .task-description {
+        font-size: 1rem;
+    }
+
+    .highlight-ugly {
+        font-size: 1.1rem;
+    }
+
+    .start-button {
+        font-size: 0.9rem;
+        padding: 18px 30px;
+    }
+
+    .timer-fake {
+        font-size: 0.8rem;
+        padding: 10px 20px;
+    }
+
+    /* ---- LOGIN ---- */
+    .login-title {
+        font-size: 1.8rem;
+    }
+
+    #loginForm {
+        padding: 20px;
+    }
+
+    .ugly-label {
+        font-size: 0.65rem;
+    }
+
+    .ugly-input {
+        font-size: 1rem;
+        padding: 12px;
+    }
+
+    .submit-button {
+        font-size: 0.75rem;
+        padding: 14px;
+    }
+
+    .dob-btn {
+        font-size: 0.6rem;
+        padding: 10px;
+    }
+
+    .dob-display {
+        font-size: 0.75rem;
+        padding: 12px;
+    }
+
+    .requirements-title {
+        font-size: 0.6rem;
+    }
+
+    .requirements-list li {
+        font-size: 0.8rem;
+    }
+
+    /* ---- CONFIRM ---- */
+    .confirm-screen {
+        padding: 20px;
+    }
+
+    .confirm-screen h2 {
+        font-size: 1.3rem;
+    }
+
+    .skip-btn {
+        font-size: 1rem;
+        padding: 15px 25px;
+    }
+
+    /* ---- MAZE ---- */
+    .maze-container {
+        padding: 45px 10px 180px; /* extra bottom for D-pad */
+    }
+
+    .maze-container h1 {
+        font-size: 1.5rem;
+    }
+
+    .maze-controls {
+        font-size: 0.6rem;
+    }
+
+    .maze-controls p:first-child {
+        font-size: 0.55rem;
+    }
+
+    #mazeWrapper {
+        padding: 5px;
+        border-width: 3px;
+    }
+
+    /* ---- PLINKO ---- */
+    .plinko-question {
+        padding: 30px 20px;
+    }
+
+    .plinko-question h1 {
+        font-size: 1.2rem !important;
+    }
+
+    .plinko-choices {
+        gap: 30px;
+    }
+
+    .checkbox-box {
+        width: 60px;
+        height: 60px;
+        font-size: 2.2rem;
+    }
+
+    .plinko-choice span {
+        font-size: 0.9rem;
+    }
+
+    #plinkoCanvas {
+        max-width: 90vw;
+    }
+
+    .plinko-slots {
+        max-width: 90vw;
+    }
+
+    .plinko-result {
+        padding: 25px 20px;
+    }
+
+    .plinko-result h1 {
+        font-size: 2rem !important;
+    }
+
+    /* ---- RULES ---- */
+    .rules-page-container {
+        padding: 60px 10px;
+    }
+
+    .rules-page-title {
+        font-size: 1.5rem;
+    }
+
+    .rules-scroll-box {
+        padding: 15px;
+        height: 45vh;
+    }
+
+    .rule-item:first-child {
+        font-size: 1rem !important;
+    }
+}
+

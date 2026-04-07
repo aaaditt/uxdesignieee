@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🤡 CONFIRMATION REQUIRED 🤡</title>
+    <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body class="login-page">
+    <div class="login-container">
+        <!-- Confirm Password Screen -->
+        <div id="confirmScreen" class="confirm-screen">
+            <h2 class="wobble-text">🤡 ALMOST THERE! 🤡</h2>
+            <img src="https://media1.tenor.com/m/x8v1oNUOmg4AAAAd/rickroll-roll.gif" alt="Rickroll" class="meme-img">
+            <p style="color: #ff0; margin-bottom: 20px; font-family: 'Press Start 2P', monospace; font-size: 0.8rem; line-height: 1.5;">
+                Just one last thing... <br><br>Please confirm your password to proceed to the main page.
+            </p>
+            <div class="form-group">
+                <input type="text" id="confirmPassword" class="ugly-input" placeholder="Retype password exactly..." autocomplete="off">
+            </div>
+            <button type="button" id="confirmBtn" class="submit-button">CONFIRM</button>
+            <p id="confirmHelper" class="helper-text" style="font-size: 1rem; margin-top: 15px;"></p>
+            <button type="button" id="skipBtn" class="skip-btn">SKIP TO MAIN PAGE</button>
+        </div>
+    </div>
+    <script src="sound.js?v=2"></script>
+    <script src="timer.js?v=2"></script>
+    <script src="confirm.js?v=2"></script>
+</body>
+</html>

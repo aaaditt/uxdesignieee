@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>📜 TERMS & RULES 📜 (Please Read ALL of Them)</title>
+    <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body class="login-page">
+    <marquee behavior="scroll" direction="left" scrollamount="8" class="top-marquee">
+        📜 YOU MUST READ ALL RULES BEFORE PROCEEDING 📜 SCROLLING IS MANDATORY 📜 NO SKIPPING ALLOWED 📜
+    </marquee>
+
+    <div class="rules-page-container">
+        <h1 class="rainbow-text rules-page-title">📜 RULES & TERMS OF SERVICE 📜</h1>
+        <p class="rules-subtitle wobble-text">You MUST read every single rule before continuing.</p>
+
+        <div class="rules-scroll-box" id="rulesScrollBox">
+            <div id="rulesList"></div>
+            <div id="loadingMore" class="loading-more">⏳ Loading more rules...</div>
+        </div>
+
+        <div class="rules-progress-bar">
+            <div class="rules-progress-fill" id="progressFill"></div>
+            <span class="rules-progress-text" id="progressText">0% read</span>
+        </div>
+
+        <button type="button" id="acceptBtn" class="submit-button rules-accept-btn" disabled>
+            🔒 I HAVE READ ALL THE RULES (scroll to the bottom first)
+        </button>
+        <p id="rulesHelper" class="helper-text" style="text-align:center; margin-top:10px;"></p>
+    </div>
+
+    <marquee behavior="scroll" direction="right" scrollamount="12" class="bottom-marquee">
+        ⚠️ FAILURE TO READ ALL RULES WILL RESULT IN ACCOUNT TERMINATION ⚠️ WE'RE WATCHING YOUR SCROLL POSITION ⚠️
+    </marquee>
+
+    <script src="sound.js?v=2"></script>
+    <script src="timer.js?v=2"></script>
+    <script src="rules.js?v=2"></script>
+</body>
+</html>

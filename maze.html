@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏠 HOME PAGE - TOTALLY NORMAL 🏠</title>
+    <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body class="landing-page" style="overflow:hidden; height:100vh;">
+    <div class="top-marquee">
+        <marquee scrollamount="20">WELCOME TO THE MAIN PAGE! NO ESCAPE! ENJOY YOUR STAY! 😈</marquee>
+    </div>
+
+    <div class="maze-container">
+        <h1 class="rainbow-text">🏠 THE MAZE PAGE 🏠</h1>
+        <p class="blink-text" style="color: #ff0; margin-bottom: 20px; font-family: 'Press Start 2P', monospace;">Reach the exit to actually see the website!</p>
+
+        <div id="mazeWrapper">
+            <canvas id="mazeCanvas"></canvas>
+        </div>
+
+        <div class="maze-controls">
+            <p>Use ARROW KEYS / WASD or SWIPE to move the red cube.</p>
+            <p id="mazeStatus" style="color:#ff0; margin-top:8px; font-size:0.7rem;"></p>
+        </div>
+    </div>
+
+    <div class="bottom-marquee">
+        <marquee scrollamount="15" direction="right">DEAD ENDS ARE PUNISHED. DON'T FAIL. 🤡</marquee>
+    </div>
+
+    <script src="sound.js?v=2"></script>
+    <script src="timer.js?v=2"></script>
+    <script src="maze.js?v=2"></script>
+</body>
+</html>

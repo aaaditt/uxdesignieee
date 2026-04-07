@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎰 FINAL DECISION 🎰</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page" style="overflow:hidden; height:100vh;">
+    <div class="plinko-container">
+        <!-- Phase 1: Yes/No question -->
+        <div id="questionPhase" class="plinko-question">
+            <h1 class="rainbow-text" style="font-family:'Bungee Shade',cursive; font-size:2rem; margin-bottom:30px;">Would you like to proceed?</h1>
+            <div class="plinko-choices">
+                <div class="plinko-choice" id="choiceYes">
+                    <div class="checkbox-box" id="boxYes"></div>
+                    <span>Yes</span>
+                </div>
+                <div class="plinko-choice" id="choiceNo">
+                    <div class="checkbox-box checked" id="boxNo">✔</div>
+                    <span>No</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Phase 2: Plinko board (canvas) -->
+        <div id="plinkoPhase" class="plinko-board-wrap hidden">
+            <h2 class="wobble-text" style="color:#ff0; font-family:'Press Start 2P',monospace; font-size:0.9rem; margin-bottom:10px;">🎰 LET FATE DECIDE 🎰</h2>
+            <canvas id="plinkoCanvas"></canvas>
+            <div class="plinko-slots">
+                <div class="plinko-slot plinko-slot-yes">Yes</div>
+                <div class="plinko-slot plinko-slot-no">No</div>
+            </div>
+        </div>
+
+        <!-- Phase 3: Result -->
+        <div id="resultPhase" class="plinko-result hidden">
+            <h1 id="resultTitle" style="font-size:3rem; margin-bottom:20px;"></h1>
+            <p id="resultText" style="font-size:1.2rem; margin-bottom:20px;"></p>
+            <div id="nameEntry" class="hidden">
+                <input type="text" id="playerNameInput" class="ugly-input" placeholder="Enter your name..." style="max-width:400px; margin:0 auto 15px; display:block;">
+                <button type="button" id="submitName" class="submit-button" style="max-width:400px; margin:0 auto;">SUBMIT TO LEADERBOARD</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js?v=2"></script>
+    <script src="sound.js?v=2"></script>
+    <script src="timer.js?v=2"></script>
+    <script src="plinko.js?v=2"></script>
+</body>
+</html>

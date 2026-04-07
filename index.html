@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎉 CONGRATULATIONS!!! You Have Been SELECTED!!! 🎉</title>
+    <link rel="stylesheet" href="styles.css?v=2">
+</head>
+<body class="landing-page">
+    <!-- Floating garbage decorations -->
+    <div class="floating-emoji" style="top:10%;left:5%">🔥</div>
+    <div class="floating-emoji" style="top:30%;left:90%">💯</div>
+    <div class="floating-emoji" style="top:60%;left:15%">⭐</div>
+    <div class="floating-emoji" style="top:80%;left:85%">🎯</div>
+    <div class="floating-emoji" style="top:45%;left:50%">💀</div>
+    <div class="floating-emoji" style="top:15%;left:70%">🤯</div>
+    <div class="floating-emoji" style="top:70%;left:35%">😱</div>
+
+    <marquee behavior="scroll" direction="left" scrollamount="8" class="top-marquee">
+        🚨 URGENT: YOU HAVE BEEN CHOSEN FOR A SPECIAL MISSION 🚨 DO NOT CLOSE THIS PAGE 🚨 THIS IS NOT A DRILL 🚨 ACT NOW 🚨
+    </marquee>
+
+    <div class="landing-container">
+        <h1 class="rainbow-text glitch-text">
+            🏆 YOUR MISSION 🏆
+        </h1>
+        
+        <div class="blink-border task-box">
+            <h2 class="wobble-text">📋 YOUR TASK:</h2>
+            <p class="task-description">
+                Successfully <span class="highlight-ugly">LOG IN</span> to our 
+                <span class="highlight-ugly2">PREMIUM</span> website.
+            </p>
+            <p class="task-subtitle">
+                That's it. Just log in. How hard can it be? 😊
+            </p>
+        </div>
+
+        <div class="rules-box">
+            <h3 class="blink-text">⚠️ RULES ⚠️</h3>
+            <ul class="ugly-list">
+                <li>You must create a valid username</li>
+                <li>You must create a valid password</li>
+                <li>You must follow ALL instructions</li>
+                <li>NO CHEATING!!!</li>
+                <li>Have fun! 😈</li>
+            </ul>
+        </div>
+
+        <div class="timer-fake">
+            <p>⏰ TIME REMAINING: <span id="fake-timer">59:99</span></p>
+        </div>
+
+        <a href="login.html" class="start-button" id="startBtn">
+            🚀 START YOUR MISSION 🚀
+        </a>
+
+        <p class="tiny-disclaimer">
+            * By clicking this button you agree to suffer.
+        </p>
+    </div>
+
+    <marquee behavior="scroll" direction="right" scrollamount="12" class="bottom-marquee">
+        ⚡ MILLIONS OF USERS HAVE FAILED THIS CHALLENGE ⚡ ARE YOU SMART ENOUGH??? ⚡ PROVE IT NOW ⚡
+    </marquee>
+
+    <!-- Cursor trail canvas -->
+    <canvas id="cursorCanvas"></canvas>
+
+    <script src="sound.js?v=2"></script>
+    <script src="timer.js?v=2"></script>
+    <script src="landing.js?v=2"></script>
+</body>
+</html>

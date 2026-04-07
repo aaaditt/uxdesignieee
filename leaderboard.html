@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🏆 THE HALL OF SUFFERING 🏆</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body class="login-page">
+    <div class="top-marquee">
+        🚨 WORLD RECORD CHALLENGE 🚨 ARE YOU THE ULTIMATE USER? 🚨 SEE THE BEST OF THE BEST 🚨
+    </div>
+
+    <div class="login-container">
+        <h1 class="rainbow-text glitch-text" style="font-size: 3rem; margin-bottom: 20px;">🏆 HALL OF SUFFERING 🏆</h1>
+        
+        <div id="leaderboardBox" class="task-box blink-border" style="max-width: 800px; width: 100%;">
+            <h2 class="wobble-text" style="color: #0ff; font-size: 1.5rem; margin-bottom: 20px;">TOP 10 SURVIVORS</h2>
+            
+            <table class="leaderboard-table">
+                <thead>
+                    <tr>
+                        <th>RANK</th>
+                        <th>NAME</th>
+                        <th>TIME</th>
+                        <th>DATE</th>
+                    </tr>
+                </thead>
+                <tbody id="leaderboardBody">
+                    <!-- Leaderboard entries will be injected here -->
+                </tbody>
+            </table>
+
+            <div id="noScoresMsg" class="hidden" style="color: #ff4444; font-family: 'Press Start 2P', monospace; padding: 20px;">
+                NO ONE HAS SURVIVED YET... 💀
+            </div>
+        </div>
+
+        <div style="margin-top: 40px; display: flex; gap: 20px;">
+            <a href="index.html" onclick="localStorage.removeItem('missionStartTime')" class="submit-button" style="text-decoration: none; text-align: center; background: #00ff00; color: #000; font-size: 0.8rem; width: auto; padding: 15px 30px;">
+                RETRY THE MISSION 🚀
+            </a>
+            <button id="clearScores" class="submit-button" style="background: #ff0000; font-size: 0.8rem; width: auto; padding: 15px 30px;">
+                WIPE THE SLATE 🧹
+            </button>
+        </div>
+    </div>
+
+    <div class="bottom-marquee">
+        ⚡ CONGRATULATIONS ON COMPLETING THE MISSION ⚡ YOUR DATA HAS BEEN SOLD ⚡ HAVE A NICE DAY ⚡
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="supabase-client.js?v=2"></script>
+    <script src="sound.js?v=2"></script>
+    <script src="leaderboard.js?v=2"></script>
+</body>
+</html>
